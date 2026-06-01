@@ -1,0 +1,309 @@
+/* popup/popup.css — Noetic Popup Premium Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Reset & Root ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-base:      hsl(222, 47%, 6%);
+  --bg-card:      hsla(222, 40%, 10%, 0.9);
+  --bg-card-2:    hsla(222, 35%, 13%, 0.8);
+  --bg-hover:     hsla(222, 35%, 16%, 0.9);
+  --border:       hsla(230, 40%, 40%, 0.22);
+  --border-glow:  hsla(263, 80%, 65%, 0.4);
+  --accent:       hsl(263, 80%, 65%);
+  --accent-glow:  hsla(263, 80%, 65%, 0.18);
+  --accent-2:     hsl(173, 80%, 45%);
+  --text-primary: hsl(220, 20%, 94%);
+  --text-sec:     hsl(220, 15%, 62%);
+  --text-muted:   hsl(220, 12%, 42%);
+  --font:         'Inter', ui-sans-serif, system-ui, sans-serif;
+  --mono:         'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --radius:       10px;
+  --radius-pill:  999px;
+  --transition:   160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  width: 300px;
+  min-height: 380px;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Popup Root ──────────────────────────────────────────── */
+.popup-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  background: linear-gradient(160deg,
+    hsla(263, 50%, 8%, 0.95) 0%,
+    hsl(222, 47%, 5%) 100%
+  );
+  min-height: 380px;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.popup-header {
+  padding: 16px 18px 12px;
+  background: linear-gradient(180deg, hsla(263, 50%, 10%, 0.6) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.popup-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+}
+
+.popup-logo-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 5px var(--accent-glow));
+}
+
+.popup-logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.popup-version {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+}
+
+.popup-tagline {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Status Card ────────────────────────────────────────── */
+.popup-status-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 14px 0;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+.popup-status-card.active {
+  border-color: var(--border-glow);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.popup-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+
+.popup-status-dot.active {
+  background: var(--accent-2);
+  box-shadow: 0 0 6px var(--accent-2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.popup-status-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.popup-status-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ── Stats Row ──────────────────────────────────────────── */
+.popup-stats {
+  display: flex;
+  align-items: center;
+  margin: 10px 14px 0;
+  padding: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  gap: 0;
+}
+
+.popup-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.popup-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
+.popup-stat-label {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.popup-stat-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ── Section Label ──────────────────────────────────────── */
+.popup-section-label {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 14px 18px 6px;
+}
+
+/* ── Actions ────────────────────────────────────────────── */
+.popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 14px;
+}
+
+.popup-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+
+.popup-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.popup-btn.primary {
+  background: linear-gradient(135deg, var(--accent), hsl(285, 70%, 58%));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+
+.popup-btn.primary:hover {
+  opacity: 0.88;
+  box-shadow: 0 4px 20px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.popup-btn.secondary {
+  background: var(--bg-card-2);
+  color: var(--text-sec);
+  border-color: var(--border);
+}
+
+.popup-btn.secondary:hover {
+  color: var(--accent-2);
+  border-color: var(--accent-2);
+  background: hsla(173, 80%, 45%, 0.08);
+}
+
+.popup-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ── Shortcuts ──────────────────────────────────────────── */
+.popup-shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 14px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.shortcut-keys {
+  display: flex;
+  gap: 3px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.shortcut-desc {
+  font-size: 11px;
+  color: var(--text-sec);
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.popup-footer {
+  margin-top: auto;
+  padding: 12px 18px;
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  border-top: 1px solid var(--border);
+}

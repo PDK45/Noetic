@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noetic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-root">
+
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="popup-logo">
+        <svg class="popup-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span class="popup-logo-text">Noetic</span>
+        <span class="popup-version" id="popup-version">v1.0</span>
+      </div>
+      <div class="popup-tagline">YouTube Learning Companion</div>
+    </div>
+
+    <!-- Status / Active Video -->
+    <div class="popup-status-card" id="popup-status-card">
+      <div class="popup-status-dot" id="popup-status-dot"></div>
+      <div class="popup-status-content">
+        <div class="popup-status-title" id="popup-status-title">Scanning page...</div>
+        <div class="popup-status-sub" id="popup-status-sub">Open a YouTube video to begin</div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="popup-stats">
+      <div class="popup-stat">
+        <div class="popup-stat-value" id="stat-videos">—</div>
+        <div class="popup-stat-label">Videos</div>
+      </div>
+      <div class="popup-stat-divider"></div>
+      <div class="popup-stat">
+        <div class="popup-stat-value" id="stat-notes">—</div>
+        <div class="popup-stat-label">Total Notes</div>
+      </div>
+      <div class="popup-stat-divider"></div>
+      <div class="popup-stat">
+        <div class="popup-stat-value" id="stat-current">—</div>
+        <div class="popup-stat-label">This Video</div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="popup-section-label">Quick Actions</div>
+    <div class="popup-actions">
+      <button class="popup-btn primary" id="btn-open-sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+        Open Notes Panel
+      </button>
+      <button class="popup-btn secondary" id="btn-export-all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export Current Notes
+      </button>
+    </div>
+
+    <!-- Shortcuts Reference -->
+    <div class="popup-section-label">Keyboard Shortcuts</div>
+    <div class="popup-shortcuts">
+      <div class="shortcut-row">
+        <div class="shortcut-keys"><kbd>Alt</kbd><kbd>N</kbd></div>
+        <div class="shortcut-desc">Toggle notes panel & focus</div>
+      </div>
+      <div class="shortcut-row">
+        <div class="shortcut-keys"><kbd>Ctrl</kbd><kbd>↵</kbd></div>
+        <div class="shortcut-desc">Save current note</div>
+      </div>
+      <div class="shortcut-row">
+        <div class="shortcut-keys"><kbd>Alt</kbd><kbd>]</kbd></div>
+        <div class="shortcut-desc">Speed up (+0.25×)</div>
+      </div>
+      <div class="shortcut-row">
+        <div class="shortcut-keys"><kbd>Alt</kbd><kbd>[</kbd></div>
+        <div class="shortcut-desc">Slow down (−0.25×)</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      Notes are saved locally · No account required
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
